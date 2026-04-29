@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GM Tracker — Add a Vehicle</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  /* ---- Purple/Blue Glassmorphism palette ---- */
+  :root {
+    --indigo:   #6366F1;
+    --violet:   #8B5CF6;
+    --blue:     #3B82F6;
+    --sky:      #38BDF8;
+    --grad:     linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #3B82F6 100%);
+    --bg-1:     #0B0420;
+    --bg-2:     #1E0B3D;
+    --glass:    rgba(255,255,255,0.06);
+    --glass-2:  rgba(255,255,255,0.10);
+    --border:   rgba(255,255,255,0.14);
+    --border-2: rgba(139,92,246,0.4);
+    --text:     #F1F0FF;
+    --text-dim: rgba(241,240,255,0.6);
+    --danger:   #F472B6;
+    --success:  #34D399;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg-1);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Layered radial glows for the purple/blue depth */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 50% 50% at 20% 20%, rgba(99,102,241,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 90%, rgba(59,130,246,0.30) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(139,92,246,0.20) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  /* Subtle moving sparkle layer */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 25% 30%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 75% 60%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(2px 2px at 50% 80%, rgba(199,210,254,0.4), transparent);
+    background-size: 200px 200px, 300px 300px, 250px 250px;
+    pointer-events: none;
+    opacity: 0.6;
+    z-index: 0;
+  }
+
+  .wrapper {
+    width: 100%;
+    max-width: 560px;
+    position: relative;
+    z-index: 1;
+    animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #C4B5FD 0%, #93C5FD 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* ---- The glass card ---- */
+  .card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 32px;
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    box-shadow:
+      0 20px 60px rgba(0,0,0,0.4),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(196,181,253,0.6), transparent);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .form-grid .full { grid-column: 1 / -1; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  label .req { color: #F472B6; margin-left: 4px; }
+
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(241,240,255,0.35); }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--violet);
+    background: rgba(255,255,255,0.07);
+    box-shadow: 0 0 0 4px rgba(139,92,246,0.18);
+  }
+  select { cursor: pointer; appearance: none; -webkit-appearance: none; padding-right: 36px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23C4B5FD' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+
+  /* ---- Primary use: segmented control ---- */
+  .segment {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+  }
+  .segment input { display: none; }
+  .segment label.seg {
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-dim);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+    border: 1px solid transparent;
+  }
+  .segment label.seg:hover { color: var(--text); }
+  .segment input:checked + label.seg {
+    background: var(--grad);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 6px 18px rgba(99,102,241,0.4);
+  }
+
+  .actions {
+    margin-top: 24px;
+    display: flex;
+    gap: 10px;
+  }
+  .btn-primary {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--grad);
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s, opacity 0.2s;
+    box-shadow: 0 8px 24px rgba(99,102,241,0.35);
+  }
+  .btn-primary:hover  { box-shadow: 0 12px 32px rgba(99,102,241,0.5); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .btn-ghost {
+    padding: 14px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--glass);
+    color: var(--text-dim);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { color: var(--text); background: var(--glass-2); }
+
+  .toast {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    display: none;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .toast.show    { display: block; animation: rise 0.25s ease; }
+  .toast.error   { background: rgba(244,114,182,0.12); border: 1px solid rgba(244,114,182,0.3); color: #F9A8D4; }
+  .toast.success { background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); color: #6EE7B7; }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .card { padding: 24px 20px; border-radius: 20px; }
+    h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="header">
+    <span class="badge">Fleet Setup</span>
+    <h1>Add a Vehicle</h1>
+    <p class="subtitle">Tell us about the truck so the dashboard can wire up the right oil spec, maintenance schedule, and tax math.</p>
+  </div>
+
+  <div class="card">
+    <div class="form-grid">
+      <div class="field full">
+        <label for="nickname">Nickname<span class="req">*</span></label>
+        <input type="text" id="nickname" placeholder="e.g. Big Red, The Hauler" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="make">Make<span class="req">*</span></label>
+        <input type="text" id="make" placeholder="RAM" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="model">Model<span class="req">*</span></label>
+        <input type="text" id="model" placeholder="1500" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="year">Year<span class="req">*</span></label>
+        <input type="number" id="year" placeholder="2018" min="1900" max="2030">
+      </div>
+      <div class="field">
+        <label for="engine_type">Engine</label>
+        <input type="text" id="engine_type" placeholder="5.7L V8 HEMI" autocomplete="off">
+      </div>
+
+      <div class="field full">
+        <label for="oil_specification">Oil Specification</label>
+        <input type="text" id="oil_specification" placeholder="5W-20 Full Synthetic (Mopar MS-6395)" autocomplete="off">
+      </div>
+
+      <div class="field full">
+        <label for="last_service_mileage">Current odometer (mi)</label>
+        <input type="number" id="last_service_mileage" placeholder="141214" min="0" step="1">
+      </div>
+
+      <div class="field full">
+        <label>Primary Use</label>
+        <div class="segment" role="radiogroup" aria-label="Primary use">
+          <input type="radio" name="primary_use" id="use-uber"    value="Uber"    checked>
+          <label class="seg" for="use-uber">Uber</label>
+          <input type="radio" name="primary_use" id="use-haul"    value="Hauling">
+          <label class="seg" for="use-haul">Hauling</label>
+          <input type="radio" name="primary_use" id="use-commute" value="Commute">
+          <label class="seg" for="use-commute">Commute</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="tax_category">Tax Category</label>
+        <select id="tax_category">
+          <option value="Schedule C - Business">Schedule C — Business</option>
+          <option value="W-2 Commute">W-2 Commute</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="mileage_threshold">Maint. Threshold (mi)</label>
+        <input type="number" id="mileage_threshold" value="5000" min="500" step="500">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="btn-save" onclick="saveVehicle()">Save & Continue</button>
+      <button class="btn-ghost" onclick="window.location.href='/'">Skip for now</button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script>
+  function showToast(msg, kind) {
+    const t = document.getElementById('toast');
+    t.className = 'toast show ' + kind;
+    t.textContent = msg;
+  }
+  function getPrimaryUse() {
+    const r = document.querySelector('input[name="primary_use"]:checked');
+    return r ? r.value : 'Uber';
+  }
+
+  async function saveVehicle() {
+    const btn = document.getElementById('btn-save');
+    const payload = {
+      // Memory-bank names + legacy aliases — server accepts both
+      vehicle_nickname:     document.getElementById('nickname').value.trim(),
+      nickname:             document.getElementById('nickname').value.trim(),
+      make:                 document.getElementById('make').value.trim(),
+      model:                document.getElementById('model').value.trim(),
+      year:                 document.getElementById('year').value.trim(),
+      engine_type:          document.getElementById('engine_type').value.trim(),
+      oil_type_required:    document.getElementById('oil_specification').value.trim(),
+      oil_specification:    document.getElementById('oil_specification').value.trim(),
+      last_service_mileage: document.getElementById('last_service_mileage').value.trim() || 0,
+      primary_use:          getPrimaryUse(),
+      tax_category:         document.getElementById('tax_category').value,
+      mileage_threshold:    document.getElementById('mileage_threshold').value || 5000,
+    };
+
+    if (!payload.nickname || !payload.make || !payload.model || !payload.year) {
+      showToast('Nickname, make, model, and year are required.', 'error'); return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+
+    try {
+      const res = await fetch('/add-vehicle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (data.status === 'success') {
+        showToast('Vehicle saved! Heading to your dashboard…', 'success');
+        setTimeout(() => { window.location.href = '/'; }, 900);
+      } else {
+        showToast(data.message || 'Could not save vehicle.', 'error');
+        btn.disabled = false;
+        btn.textContent = 'Save & Continue';
+      }
+    } catch {
+      showToast('Could not reach the server.', 'error');
+      btn.disabled = false;
+      btn.textContent = 'Save & Continue';
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); saveVehicle(); }
+  });
+</script>
+</body>
+</html>
