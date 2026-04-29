@@ -451,13 +451,13 @@ def _send_reset_email(user, token):
     body = (
         f"Hi {user.username},\n\n"
         f"Someone (hopefully you) requested a password reset for your "
-        f"GM Tracker account.\n\n"
+        f"WealthDrive account.\n\n"
         f"Click the link below to set a new password. It expires in "
         f"{RESET_TOKEN_MAX_AGE // 60} minutes.\n\n"
         f"{reset_url}\n\n"
         f"If you didn't request this, you can safely ignore this email — "
         f"your password will stay the same.\n\n"
-        f"— GM Tracker"
+        f"— WealthDrive"
     )
 
     smtp_ready = mail and app.config.get('MAIL_USERNAME') and app.config.get('MAIL_PASSWORD')
@@ -473,7 +473,7 @@ def _send_reset_email(user, token):
         return
 
     msg = Message(
-        subject='Reset your GM Tracker password',
+        subject='Reset your WealthDrive password',
         recipients=[user.email],
         body=body,
     )
@@ -781,7 +781,7 @@ def odometer_export_pdf():
     pdf = FPDF(orientation='L', unit='mm', format='Letter')
     pdf.add_page()
     pdf.set_font('Arial', 'B', 16)
-    pdf.cell(0, 10, 'GM TRACKER - DAILY ODOMETER AUDIT', ln=True, align='C')
+    pdf.cell(0, 10, 'WEALTHDRIVE - DAILY ODOMETER AUDIT', ln=True, align='C')
 
     pdf.set_font('Arial', '', 10)
     pdf.cell(0, 6, f"Account:          {current_user.username} ({current_user.email or '-'})", ln=True)
@@ -854,7 +854,7 @@ def odometer_export_xlsx():
     grey_fill  = PatternFill('solid', fgColor='D9D9D9')
     border = Border(*([Side(style='thin', color='999999')] * 4))
 
-    ws['A1'] = 'GM Tracker - Daily Odometer Audit'
+    ws['A1'] = 'WealthDrive - Daily Odometer Audit'
     ws['A1'].font = Font(bold=True, size=14)
     ws['A2'] = 'Account';        ws['B2'] = f"{current_user.username} ({current_user.email or '-'})"
     ws['A3'] = 'Vehicle';        ws['B3'] = current_user.vehicle_profile or '(not set)'
@@ -1297,7 +1297,7 @@ def generate_trip_report(trip_data):
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font('Arial', 'B', 16)
-    pdf.cell(200, 10, txt='GM TRACKER - OFFICIAL TRIP REPORT', ln=True, align='C')
+    pdf.cell(200, 10, txt='WEALTHDRIVE - OFFICIAL TRIP REPORT', ln=True, align='C')
     now = datetime.now().strftime('%Y-%m-%d %H:%M')
     pdf.set_font('Arial', size=12)
     pdf.cell(200, 10, txt=f'Generated on: {now}', ln=True, align='C')
@@ -1307,7 +1307,7 @@ def generate_trip_report(trip_data):
     pdf.cell(200, 10, txt=f"Miles Driven: {trip_data['miles']}",             ln=True)
     pdf.cell(200, 10, txt=f"Net Profit: ${trip_data['net_profit']}",         ln=True)
     pdf.cell(200, 10, txt=f"Wealth Builder (40%): ${trip_data['wealth_stash']}", ln=True)
-    filename  = f"GM_Tracker_{datetime.now().strftime('%Y-%m-%d_%H-%M')}.pdf"
+    filename  = f"WealthDrive_{datetime.now().strftime('%Y-%m-%d_%H-%M')}.pdf"
     file_path = os.path.join(REPORT_FOLDER, filename)
     pdf.output(file_path)
     return filename

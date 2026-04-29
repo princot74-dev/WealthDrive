@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GM Tracker</title>
+    <title>WealthDrive</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -448,8 +448,8 @@
             </button>
         </div>
         <header style="text-align: center; margin-bottom: 30px; animation: fadeIn 0.8s ease-out;">
-            <img src="/static/images/GM_Logo.png" alt="GM Tracker Logo" style="height: 180px; border-radius: 20px; margin-bottom: 15px;">
-            <h1 style="font-size: 3rem; font-weight: 800; background: var(--grad-glow); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; letter-spacing: -1px;">GM Tracker</h1>
+            <img src="/static/images/GM_Logo.png" alt="WealthDrive Logo" style="height: 180px; border-radius: 20px; margin-bottom: 15px;">
+            <h1 style="font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #3B82F6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; letter-spacing: -1px;">WealthDrive</h1>
         </header>
 
         <div class="nav-bar">
@@ -692,6 +692,60 @@
                     </div>
                 </div>
 
+                <!-- HERO: Potential Return — the soul of WealthDrive -->
+                <div class="card" id="potential-return-card" style="
+                    margin-bottom: 18px; padding: 24px;
+                    background:
+                        radial-gradient(ellipse 60% 60% at 80% 0%, rgba(139,92,246,0.22) 0%, transparent 65%),
+                        radial-gradient(ellipse 60% 60% at 0% 100%, rgba(59,130,246,0.18) 0%, transparent 65%),
+                        linear-gradient(135deg, rgba(99,102,241,0.10) 0%, rgba(139,92,246,0.10) 50%, rgba(59,130,246,0.10) 100%);
+                    border: 1px solid rgba(196,181,253,0.30);
+                    border-radius: 20px;
+                    box-shadow: 0 20px 50px rgba(99,102,241,0.18), inset 0 1px 0 rgba(255,255,255,0.08);
+                    position: relative; overflow: hidden;
+                    backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+                ">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 1px;
+                                background: linear-gradient(90deg, transparent, rgba(196,181,253,0.7), transparent);"></div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <span style="font-size: 11px; color: rgba(196,181,253,0.85); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600;">
+                            <i class="fas fa-coins"></i> Potential Tax Return
+                        </span>
+                        <span id="potential-return-rate-badge" style="font-size: 11px; padding: 4px 10px; border-radius: 50px; background: rgba(196,181,253,0.12); border: 1px solid rgba(196,181,253,0.25); color: #C4B5FD; font-weight: 600;">@ $0.67/mi</span>
+                    </div>
+
+                    <!-- Hero number -->
+                    <div id="potential-return-amount" style="
+                        font-family: 'Rajdhani', 'Space Grotesk', sans-serif;
+                        font-size: 56px; font-weight: 700; line-height: 1.05;
+                        letter-spacing: -0.02em;
+                        background: linear-gradient(135deg, #C4B5FD 0%, #93C5FD 50%, #60A5FA 100%);
+                        -webkit-background-clip: text; background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                        margin: 6px 0 4px;
+                        text-shadow: 0 0 60px rgba(139,92,246,0.35);
+                    ">$0.00</div>
+                    <p style="font-size: 12px; color: rgba(241,240,255,0.55); margin: 0 0 14px;">IRS standard mileage deduction · all business miles logged</p>
+
+                    <!-- Supporting metrics -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                        <div style="padding: 10px 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px;">
+                            <div style="font-size: 10px; color: rgba(241,240,255,0.55); letter-spacing: 0.08em; text-transform: uppercase;">Business mi</div>
+                            <div id="potential-return-miles" style="font-size: 18px; font-weight: 700; color: var(--text-main); margin-top: 2px;">0</div>
+                        </div>
+                        <div style="padding: 10px 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px;">
+                            <div style="font-size: 10px; color: rgba(241,240,255,0.55); letter-spacing: 0.08em; text-transform: uppercase;">Sessions</div>
+                            <div id="potential-return-sessions" style="font-size: 18px; font-weight: 700; color: var(--text-main); margin-top: 2px;">0</div>
+                        </div>
+                        <div style="padding: 10px 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px;">
+                            <div style="font-size: 10px; color: rgba(241,240,255,0.55); letter-spacing: 0.08em; text-transform: uppercase;">$/mi rate</div>
+                            <div id="potential-return-rate" style="font-size: 18px; font-weight: 700; color: var(--text-main); margin-top: 2px;">$0.67</div>
+                        </div>
+                    </div>
+                </div>
+
+
                 <!-- Active Vehicle picker (Fleet Management) -->
                 <div class="card" id="fleet-card" style="margin-bottom: 15px; padding: 12px 16px;">
                     <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
@@ -707,25 +761,6 @@
                         </button>
                     </div>
                     <div id="active-vehicle-meta" style="margin-top: 8px; font-size: 11px; color: var(--text-dim); display: none;"></div>
-                </div>
-
-                <!-- Potential Return Card (mileage tax deduction) -->
-                <div class="card" id="potential-return-card" style="margin-bottom: 15px; background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.08)); border: 1px solid rgba(139,92,246,0.25);">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                        <h3 style="margin: 0; color: #C4B5FD;"><i class="fas fa-receipt"></i> Potential Tax Return</h3>
-                        <span id="potential-return-rate-badge" style="font-size: 11px; padding: 3px 8px; border-radius: 8px; background: rgba(196,181,253,0.15); color: #C4B5FD; font-weight: 600;">@ $0.67/mi</span>
-                    </div>
-                    <p style="font-size: 12px; color: var(--text-dim); margin: 4px 0 8px;">IRS standard mileage deduction × business miles logged.</p>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                        <div style="padding: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px;">
-                            <div style="font-size: 11px; color: var(--text-dim);">Business miles</div>
-                            <div id="potential-return-miles" style="font-size: 18px; font-weight: 700; color: var(--text-main);">0</div>
-                        </div>
-                        <div style="padding: 8px; background: rgba(196,181,253,0.06); border: 1px solid rgba(196,181,253,0.2); border-radius: 8px;">
-                            <div style="font-size: 11px; color: var(--text-dim);">Estimated deduction</div>
-                            <div id="potential-return-amount" style="font-size: 18px; font-weight: 700; color: #C4B5FD;">$0.00</div>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Daily Audit (odometer integrity) Card -->
@@ -2633,7 +2668,7 @@
         function downloadOverviewPDF() {
             const overviewContent = `
                 <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; color: #333; line-height: 1.6;">
-                    <h1 style="color: #7000ff; border-bottom: 2px solid #7000ff; padding-bottom: 10px;">GM Tracker: Program Overview & Guide</h1>
+                    <h1 style="color: #7000ff; border-bottom: 2px solid #7000ff; padding-bottom: 10px;">WealthDrive: Program Overview & Guide</h1>
                     
                     <h2 style="color: #00d2ff; margin-top: 30px;">🚀 How the Program Works</h2>
                     
@@ -2679,13 +2714,13 @@
                     <p>The program creates monthly backups in the <code>backups/</code> folder. You can reset all data from the Settings page if you need a fresh start.</p>
                     
                     <footer style="margin-top: 50px; font-size: 12px; color: #777; border-top: 1px solid #eee; padding-top: 10px;">
-                        Generated by GM Tracker - Your Personal Gig Economy Assistant
+                        Generated by WealthDrive - Your Personal Gig Economy Assistant
                     </footer>
                 </div>
             `;
 
             const printWindow = window.open('', '_blank');
-            printWindow.document.write('<html lang=""><head><title>GM Tracker Overview</title></head><body>');
+            printWindow.document.write('<html lang=""><head><title>WealthDrive Overview</title></head><body>');
             printWindow.document.write(overviewContent);
             printWindow.document.write('</body></html>');
             printWindow.document.close();
@@ -4157,7 +4192,7 @@
             const url  = URL.createObjectURL(blob);
             const a    = document.createElement('a');
             a.href = url;
-            a.download = `gm_tracker_history_${new Date().toISOString().slice(0,10)}.csv`;
+            a.download = `wealthdrive_history_${new Date().toISOString().slice(0,10)}.csv`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
